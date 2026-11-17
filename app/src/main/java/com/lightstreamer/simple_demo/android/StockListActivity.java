@@ -32,6 +32,7 @@ import android.widget.TextView;
 import com.lightstreamer.client.ClientListener;
 import com.lightstreamer.client.ItemUpdate;
 import com.lightstreamer.client.LightstreamerClient;
+import com.lightstreamer.simple_demo.android.subscriptions.BestLimitPusherSubscription;
 import com.lightstreamer.simple_demo.android.subscriptions.MainSubscriptionListener;
 import com.lightstreamer.simple_demo.android.subscriptions.PortfolioSubscription;
 
@@ -49,8 +50,11 @@ public class StockListActivity extends AppCompatActivity {
 
     LightstreamerClientProxy client;
 
-    private PortfolioSubscription s1 = new PortfolioSubscription();
-    private PortfolioSubscription s2 = new PortfolioSubscription();
+//    private PortfolioSubscription s1 = new PortfolioSubscription();
+//    private PortfolioSubscription s2 = new PortfolioSubscription();
+
+    private BestLimitPusherSubscription s1 = new BestLimitPusherSubscription();
+    private BestLimitPusherSubscription s2 = new BestLimitPusherSubscription();
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
