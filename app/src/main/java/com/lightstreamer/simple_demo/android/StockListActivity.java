@@ -55,6 +55,7 @@ public class StockListActivity extends AppCompatActivity {
 
     private BestLimitPusherSubscription s1 = new BestLimitPusherSubscription();
     private BestLimitPusherSubscription s2 = new BestLimitPusherSubscription();
+    private BestLimitPusherSubscription s3 = new BestLimitPusherSubscription();
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -109,6 +110,28 @@ public class StockListActivity extends AppCompatActivity {
             }
         };
 
+        MainSubscriptionListener mainSubscriptionListener3 = new MainSubscriptionListener() {
+            @Override
+            public void onItemUpdate(ItemUpdate update) {
+                super.onItemUpdate(update);
+                StringBuilder fieldsvalues = new StringBuilder();
+                for (String k : update.getFields().keySet()) {
+                    fieldsvalues.append(k);
+                    fieldsvalues.append(" = ");
+                    fieldsvalues.append(update.getFields().get(k));
+                    fieldsvalues.append("\r\n");
+                }
+                Log.i(TAG, "ON ITEM UPDATE " + fieldsvalues.toString());
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        TextView tv =  (TextView) findViewById(R.id.textView3);
+                        tv.setText(fieldsvalues.toString());
+                    }
+                });
+            }
+        };
+
         findViewById(R.id.textView).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -133,6 +156,18 @@ public class StockListActivity extends AppCompatActivity {
                 }
             }
         });
+
+        findViewById(R.id.textView3).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (s3.isSubscribed()) {
+                    ((TextView)v).setText("UnSubscribed");
+                    s3.unSubscribe();
+                } else {
+                    s3.subScribe(mainSubscriptionListener3);
+                }
+            }
+        });
 //        new AgreementPusherSubscription().subScribe();
 //        new CustomerBuyingPowerSubscription().subScribe();
 //        new BrokerageNotificationSubscription().subScribe();
@@ -143,6 +178,7 @@ public class StockListActivity extends AppCompatActivity {
 
         s1.subScribe(mainSubscriptionListener);
         s2.subScribe(mainSubscriptionListener2);
+        s3.subScribe(mainSubscriptionListener3);
 //        sleNotifierSubscription.subScribe();
     }
 
